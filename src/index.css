@@ -13,6 +13,7 @@
   --border: #d4d4cc;
   --border-strong: #a8a89f;
   --hatch: rgba(34, 34, 32, 0.045);
+  --hero-glow: transparent;
   --glass: rgba(237, 237, 232, 0.92);
   --space-xs: 0.5rem;
   --space-sm: 1rem;
@@ -36,6 +37,7 @@
   --border: #2e2e2b;
   --border-strong: #55554f;
   --hatch: rgba(237, 237, 232, 0.035);
+  --hero-glow: rgba(89, 19, 223, 0.18);
   --glass: rgba(19, 19, 18, 0.92);
 }
 
@@ -58,6 +60,7 @@
   --color-text-muted: var(--text-muted);
   --color-accent: var(--accent);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
 }
 
 @layer base {
@@ -216,5 +219,43 @@
   /* Langfuse keeps headings plain; the highlighted word just goes muted */
   .gradient-text {
     color: var(--text-muted);
+  }
+
+  /* Hero building blocks: 65px so their borders overlay the 64px grid lines */
+  .hero-block {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    border: 1px solid var(--border-strong);
+    animation: blockDrop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+
+  .hero-block-solid {
+    background: var(--bg-card);
+  }
+
+  .hero-block-hatch {
+    background: var(--bg-card) repeating-linear-gradient(135deg, var(--border-strong) 0 1px, transparent 1px 6px);
+  }
+
+  .hero-block-ink {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  @keyframes blockDrop {
+    from {
+      transform: translateY(-110vh);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-block {
+      animation: none;
+    }
   }
 }
