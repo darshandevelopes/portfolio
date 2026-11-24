@@ -65,11 +65,10 @@ const Skills = () => {
           {categories.map((cat, idx) => (
             <div 
               key={cat.title} 
-              className="card border-transparent bg-bg-card/40 backdrop-blur-md p-8 hover:bg-bg-card transition-all slide-in"
+              className="card p-8 slide-in"
               style={{ animationDelay: `${0.1 * idx}s` }}
             >
-              <div className="h-1 w-12 bg-accent/30 rounded-full mb-6" />
-              <h3 className="mb-8 text-xs font-black uppercase tracking-[0.3em] text-accent">
+              <h3 className="mb-8 font-mono text-xs uppercase tracking-wider text-text-muted">
                 {cat.title}
               </h3>
               <div className="space-y-6">

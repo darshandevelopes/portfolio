@@ -53,7 +53,7 @@ const Projects = () => {
               }}
             >
               <div className="mb-6 flex items-start justify-between">
-                <div className="rounded-full bg-accent/10 border border-accent/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-accent">
+                <div className="rounded-md bg-accent/10 border border-accent/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-accent">
                   {project.metric}
                 </div>
                 <div className="flex gap-4 text-text-muted transition-transform group-hover:scale-110">

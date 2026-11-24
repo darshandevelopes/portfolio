@@ -1,48 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0b0b0c;
-  --bg-surface: #141416;
-  --bg-card: #1c1c1f;
-  --text-primary: #fbfbfb;
-  --text-muted: #9ca3af;
-  --accent: #5913df;
-  --accent-hover: #6d28d9;
-  --accent-muted: rgba(89, 19, 223, 0.1);
-  --border: rgba(255, 255, 255, 0.08);
-  --glass: rgba(11, 11, 12, 0.7);
+  /* Langfuse-inspired: warm paper, ink buttons, flat bordered panels */
+  --bg-primary: #ededE8;
+  --bg-surface: #f4f4f0;
+  --bg-card: #f8f8f5;
+  --text-primary: #222220;
+  --text-muted: #6b6b65;
+  --accent: #1863dc;
+  --accent-hover: #124fb3;
+  --accent-muted: rgba(24, 99, 220, 0.08);
+  --border: #d4d4cc;
+  --border-strong: #a8a89f;
+  --hatch: rgba(34, 34, 32, 0.045);
+  --glass: rgba(237, 237, 232, 0.92);
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 2rem;
   --space-lg: 4rem;
   --space-xl: 8rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-ui: transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out),
-    background-color 0.4s var(--ease-out), color 0.4s var(--ease-out), opacity 0.4s var(--ease-out),
-    box-shadow 0.4s var(--ease-out);
-  --radius-sm: 0.5rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.5rem;
-  --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --transition-ui: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  --shadow-soft: none;
 }
 
-[data-theme="light"] {
-  --bg-primary: #ffffff;
-  --bg-surface: #fafafb;
-  --bg-card: #ffffff;
-  --text-primary: #111111;
-  --text-muted: #6b7280;
-  --accent: #5913df;
-  --accent-hover: #4c1d95;
-  --accent-muted: rgba(89, 19, 223, 0.05);
-  --border: rgba(0, 0, 0, 0.08);
-  --glass: rgba(255, 255, 255, 0.8);
-  --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+[data-theme="dark"] {
+  --bg-primary: #131312;
+  --bg-surface: #1a1a18;
+  --bg-card: #1d1d1b;
+  --text-primary: #ededE8;
+  --text-muted: #9a9a92;
+  --accent: #6c9bf0;
+  --accent-hover: #8fb3f5;
+  --accent-muted: rgba(108, 155, 240, 0.1);
+  --border: #2e2e2b;
+  --border-strong: #55554f;
+  --hatch: rgba(237, 237, 232, 0.035);
+  --glass: rgba(19, 19, 18, 0.92);
 }
 
 @theme {
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  /* Langfuse uses near-square corners and medium-weight headings */
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 6px;
+  --font-weight-black: 600;
+  --font-weight-extrabold: 600;
 
   --color-bg-primary: var(--bg-primary);
   --color-bg-surface: var(--bg-surface);
@@ -82,6 +89,7 @@
   body {
     font-family: var(--font-sans);
     background-color: var(--bg-primary);
+    background-image: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 7px);
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
@@ -103,46 +111,40 @@
   }
 
   .section-title {
-    font-size: 2.5rem;
-    font-weight: 800;
+    font-size: 2.25rem;
+    font-weight: 500;
     margin-bottom: var(--space-lg);
     text-align: center;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     line-height: 1.1;
   }
 
   @media (min-width: 768px) {
     .section-title {
-      font-size: 3.5rem;
+      font-size: 3rem;
     }
-  }
-
-  /* Remove the underline from titles for a cleaner look */
-  .section-title::after {
-    display: none;
   }
 
   .glass-effect {
     background: var(--glass);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    padding: 0.8rem 1.8rem;
-    border-radius: 9999px;
-    /* Rounded pill buttons like Ente */
-    font-weight: 600;
+    gap: 0.5rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 2px;
     cursor: pointer;
     transition: var(--transition-ui);
     text-decoration: none;
     border: 1px solid transparent;
     font: inherit;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    font-weight: 500;
   }
 
   .btn:focus-visible {
@@ -151,66 +153,57 @@
   }
 
   .btn-primary {
-    background: var(--accent);
-    color: #fff;
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg-primary);
   }
 
   .btn-primary:hover {
-    background: var(--accent-hover);
-    transform: scale(1.02);
-    box-shadow: 0 10px 30px -5px color-mix(in srgb, var(--accent) 40%, transparent);
+    opacity: 0.85;
   }
 
   .btn-outline {
-    border-color: var(--border);
+    border-color: var(--border-strong);
     color: var(--text-primary);
-    background: transparent;
+    background: var(--bg-card);
   }
 
   .btn-outline:hover {
     border-color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.05);
-    transform: scale(1.02);
   }
 
   .card {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: 3px;
     padding: var(--space-md);
     transition: var(--transition-ui);
-    box-shadow: var(--shadow-soft);
     position: relative;
     overflow: hidden;
   }
 
   .card:hover {
-    border-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-8px);
-    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
-  }
-
-  [data-theme="light"] .card:hover {
-    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.15);
+    border-color: var(--border-strong);
   }
 
   .badge {
-    padding: 0.3rem 0.8rem;
-    border-radius: 9999px;
-    background: var(--accent-muted);
-    color: var(--accent);
-    font-size: 0.75rem;
-    border: 1px solid var(--accent-muted);
-    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    border: 1px solid var(--border);
+    font-weight: 500;
   }
 
   .slide-in {
-    animation: slideIn 0.8s var(--ease-out);
+    animation: slideIn 0.6s var(--ease-out);
   }
 
   @keyframes slideIn {
     from {
-      transform: translateY(20px);
+      transform: translateY(12px);
       opacity: 0;
     }
 
@@ -220,15 +213,8 @@
     }
   }
 
+  /* Langfuse keeps headings plain; the highlighted word just goes muted */
   .gradient-text {
-    background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  [data-theme="light"] .gradient-text {
-    background: linear-gradient(135deg, #111 0%, #5b21b6 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-muted);
   }
 }

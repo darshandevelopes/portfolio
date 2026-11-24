@@ -32,11 +32,10 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled ? 'py-4' : 'py-8'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled ? 'py-2 glass-effect border-b border-border' : 'py-6'
         }`}
     >
-      <div className={`mx-auto max-w-5xl px-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled ? 'glass-effect rounded-full shadow-lg' : ''
-        }`}>
+      <div className={`mx-auto max-w-5xl px-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] `}>
         <div className="flex h-12 items-center justify-between">
           {/* Logo */}
           <Link
@@ -48,9 +47,8 @@ const Navbar = () => {
             className="cursor-pointer group flex items-center gap-2"
             aria-label="Go to Hero section"
           >
-            <div className="relative flex items-center justify-center h-8 w-8 rounded-lg bg-accent overflow-hidden shadow-lg shadow-accent/20 transition-transform group-hover:scale-110">
-              <span className="text-white font-bold text-sm">D</span>
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent" />
+            <div className="relative flex items-center justify-center h-8 w-8 rounded-md bg-text-primary overflow-hidden">
+              <span className="text-bg-primary font-mono font-medium text-sm">D</span>
             </div>
             <span className="font-bold tracking-tight text-text-primary">Darshan</span>
           </Link>
@@ -65,14 +63,14 @@ const Navbar = () => {
                 duration={500}
                 spy={true}
                 href={`#${link.to}`}
-                className="text-xs uppercase tracking-widest font-semibold text-text-muted hover:text-accent cursor-pointer transition-all hover:tracking-widest"
+                className="text-sm font-medium text-text-muted hover:text-text-primary cursor-pointer transition-colors"
               >
                 {link.name}
               </Link>
             ))}
             <button
               onClick={toggleTheme}
-              className="ml-2 flex items-center justify-center h-9 w-9 rounded-full bg-bg-surface border border-border text-text-primary hover:text-accent hover:border-accent transition-all duration-300"
+              className="ml-2 flex items-center justify-center h-8 w-8 rounded-md bg-bg-card border border-border text-text-primary hover:border-text-primary transition-all duration-300"
               aria-label="Toggle Theme"
             >
               {theme === 'dark' ? <HiSun className="text-lg" /> : <HiMoon className="text-lg" />}
@@ -101,7 +99,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-4 right-4 mt-2 bg-bg-card border border-border rounded-2xl p-6 shadow-2xl slide-in">
+        <div className="md:hidden absolute top-full left-4 right-4 mt-2 bg-bg-card border border-border rounded-2xl p-6 slide-in">
           <div className="flex flex-col gap-6 items-center">
             {navLinks.map((link) => (
               <Link

@@ -53,11 +53,9 @@ const ProjectModal = ({ project, onClose }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="slide-in relative max-h-full w-full max-w-4xl overflow-y-auto rounded-[2rem] border border-white/10 bg-bg-card shadow-[0_0_100px_rgba(0,0,0,0.8)]"
+        className="slide-in relative max-h-full w-full max-w-4xl overflow-y-auto rounded-md border border-border bg-bg-card"
       >
         <div className="relative overflow-hidden p-8 md:p-12">
-          {/* Header background glow */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-accent/10 blur-[80px] -z-10 rounded-full" />
           
           <div className="mb-12 flex items-start justify-between gap-8">
             <div className="flex-grow">

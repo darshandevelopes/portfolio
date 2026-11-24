@@ -6,15 +6,13 @@ import { Link } from 'react-scroll';
 const Hero = () => {
   return (
     <section id="hero" className="min-h-screen flex flex-col items-center justify-center pt-20 overflow-hidden relative">
-      {/* Background glow effects */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-accent/20 blur-[120px] rounded-full pointer-events-none -z-10" />
       
       <div className="container flex flex-col items-center text-center">
-        <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-accent-muted border border-accent/20">
-          <span className="text-xs font-black uppercase tracking-[0.2em] text-accent">Software Engineer • Backend Specialist</span>
+        <div className="inline-block px-3 py-1 mb-6 rounded-md bg-bg-card border border-border">
+          <span className="font-mono text-xs uppercase tracking-wider text-text-muted">Software Engineer • Backend Specialist</span>
         </div>
 
-        <h1 className="text-5xl md:text-8xl font-black mb-8 leading-[1.1] tracking-tight slide-in">
+        <h1 className="text-5xl md:text-7xl font-medium mb-8 leading-[1.05] tracking-[-0.035em] slide-in">
           Building Better <br />
           <span className="gradient-text">Backend Systems</span>
         </h1>
