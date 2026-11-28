@@ -15,6 +15,9 @@
   --hatch: rgba(34, 34, 32, 0.045);
   --hero-glow: transparent;
   --glass: rgba(237, 237, 232, 0.92);
+  --frost-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.2));
+  --frost-border: rgba(255, 255, 255, 0.9);
+  --frost-shadow: 0 8px 32px rgba(34, 34, 32, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 2rem;
@@ -39,6 +42,9 @@
   --hatch: rgba(237, 237, 232, 0.035);
   --hero-glow: rgba(89, 19, 223, 0.18);
   --glass: rgba(19, 19, 18, 0.92);
+  --frost-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  --frost-border: rgba(255, 255, 255, 0.1);
+  --frost-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 @theme {
@@ -228,6 +234,14 @@
     height: 65px;
     border: 1px solid var(--border-strong);
     animation: blockDrop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+
+  .frosted {
+    background: var(--frost-bg);
+    border: 1px solid var(--frost-border);
+    box-shadow: var(--frost-shadow);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 
   .hero-block-solid {

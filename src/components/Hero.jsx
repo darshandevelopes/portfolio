@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { HiDownload, HiArrowNarrowRight } from 'react-icons/hi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { Link } from 'react-scroll';
+import photo from '../assets/darshan.webp';
+import fullPhoto from '../assets/darshan-full.webp';
 
 // Blocks stacked on the grid: [column from centre, row above the baseline, style]. Listed bottom-up so they drop in stacking order.
 const BLOCKS = [
@@ -12,6 +14,7 @@ const BLOCKS = [
 const Hero = () => {
   const gridRef = useRef(null);
   const baselineRef = useRef(null);
+  const photoRef = useRef(null);
   // Grid and blocks stay hidden until the web font is in and the grid is aligned, so nothing jumps after load.
   const [ready, setReady] = useState(false);
 
@@ -79,9 +82,26 @@ const Hero = () => {
         ))}
       </div>
 
+      {/* Native dialog gives Esc to close and focus handling; a click anywhere also closes it */}
+      <dialog
+        ref={photoRef}
+        onClick={() => photoRef.current.close()}
+        className="m-auto bg-transparent rounded-lg backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+        aria-label="Photo of Darshan Rahate"
+      >
+        <form method="dialog">
+          <button className="block rounded-lg cursor-pointer" aria-label="Close photo">
+            <img src={fullPhoto} alt="Darshan Rahate" width="900" height="1200" loading="lazy" className="w-auto h-auto max-w-[90vw] max-h-[85vh] rounded-lg" />
+          </button>
+        </form>
+      </dialog>
+
       <div className="container flex flex-col items-center text-center">
-        <div className="inline-block px-3 py-1 mb-6 rounded-md bg-bg-card border border-border">
-          <span className="font-mono text-xs uppercase tracking-wider text-text-muted">AI Engineer • Python</span>
+        <div className="inline-flex items-center gap-3 pl-1.5 pr-4 py-1.5 mb-6 rounded-full frosted">
+          <button type="button" onClick={() => photoRef.current.showModal()} className="rounded-full cursor-pointer" aria-label="Enlarge photo">
+            <img src={photo} alt="Darshan Rahate" width="40" height="40" className="w-10 h-10 rounded-full object-cover" />
+          </button>
+          <span className="text-sm text-text-primary font-medium">Hi, I'm Darshan</span>
         </div>
 
         <h1 className="text-5xl md:text-7xl font-medium mb-8 leading-[1.05] tracking-[-0.035em] slide-in">
