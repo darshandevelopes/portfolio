@@ -104,7 +104,7 @@ const Hero = () => {
           <span className="text-sm text-text-primary font-medium">Hi, I'm Darshan</span>
         </div>
 
-        <h1 className="text-5xl md:text-7xl font-medium mb-8 leading-[1.05] tracking-[-0.035em] slide-in">
+        <h1 className="text-[length:min(9.5vw,3rem)] md:text-7xl font-medium mb-8 leading-[1.05] tracking-[-0.035em] slide-in">
           From Messy Data <br />
           <span className="gradient-text">to Working AI</span>
           <span ref={baselineRef} className="inline-block w-0 h-0" aria-hidden />
