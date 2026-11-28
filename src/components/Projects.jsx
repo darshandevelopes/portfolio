@@ -39,7 +39,7 @@ const Projects = () => {
           {projects.map((project, idx) => (
             <div
               key={project.id}
-              className="card group cursor-pointer border-white/5 flex flex-col h-full slide-in"
+              className="card card-glow group cursor-pointer border-white/5 flex flex-col h-full slide-in"
               style={{ animationDelay: `${0.1 * idx}s` }}
               onClick={() => openModal(project)}
               role="button"
@@ -85,7 +85,7 @@ const Projects = () => {
                 )}
               </div>
 
-              <div className="mt-8 pt-6 border-t border-border/50 flex items-center justify-between text-accent font-bold text-xs uppercase tracking-widest opacity-0 transform translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+              <div className="mt-8 pt-6 border-t border-border/50 flex items-center justify-between text-accent font-bold text-xs uppercase tracking-widest">
                 <span>Read the Story</span>
                 <HiOutlineExternalLink className="text-lg" aria-hidden />
               </div>

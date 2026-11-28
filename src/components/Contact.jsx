@@ -59,6 +59,7 @@ const Contact = () => {
                 <div className="text-xs font-black uppercase tracking-[0.2em] text-text-primary mb-2">{link.name}</div>
                 <div className="text-[10px] text-text-muted font-bold flex items-center justify-center opacity-60">
                   {link.label}
+                  <HiOutlineExternalLink className="ml-1.5 text-sm" aria-hidden />
                 </div>
               </a>
             ))}

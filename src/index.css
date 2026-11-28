@@ -195,6 +195,35 @@
     border-color: var(--border-strong);
   }
 
+  /* Breathing glow that marks a card as clickable; steady on hover and keyboard focus */
+  .card-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px var(--accent), inset 0 0 24px var(--accent-muted);
+    opacity: 0;
+    animation: cardGlow 3s ease-in-out infinite;
+  }
+
+  .card-glow:hover::after,
+  .card-glow:focus-visible::after {
+    animation: none;
+    opacity: 1;
+  }
+
+  @keyframes cardGlow {
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-glow::after {
+      animation: none;
+    }
+  }
+
   .badge {
     padding: 0.2rem 0.5rem;
     border-radius: 2px;
