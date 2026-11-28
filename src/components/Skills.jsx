@@ -1,52 +1,47 @@
 import React from 'react';
-import { 
-  SiPython, 
-  SiDjango, 
-  SiFastapi, 
-  SiDocker, 
-  SiLinux, 
-  SiJavascript, 
-  SiMysql, 
-  SiMongodb,
-  SiRedis,
-  SiGooglecloud,
-  SiGithub
-} from 'react-icons/si';
+import { SiPython, SiDjango, SiFastapi, SiDocker, SiLinux, SiGooglecloud, SiGitlab, SiNginx, SiMysql } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
 
 const Skills = () => {
+  // Skills without an icon get the default dot.
   const categories = [
     {
-      title: "Languages",
+      title: "GenAI",
+      skills: [
+        { name: "LLM APIs (Azure OpenAI, Bedrock, Gemini)" },
+        { name: "RAG and vector search" },
+        { name: "LangGraph, Google ADK" },
+        { name: "Tool calling, structured output" },
+        { name: "OCR (Textract)" },
+      ]
+    },
+    {
+      title: "Python and Back-End",
       skills: [
         { name: "Python", icon: <SiPython className="text-blue-500" /> },
-        { name: "SQL", icon: <SiMysql className="text-blue-400" /> },
-        { name: "JavaScript", icon: <SiJavascript className="text-yellow-400" /> },
-      ]
-    },
-    {
-      title: "Back-End",
-      skills: [
-        { name: "Django", icon: <SiDjango className="text-green-600" /> },
         { name: "FastAPI", icon: <SiFastapi className="text-teal-500" /> },
+        { name: "Django REST Framework", icon: <SiDjango className="text-green-600" /> },
+        { name: "SQL (MySQL, SQLite)", icon: <SiMysql className="text-blue-400" /> },
       ]
     },
     {
-      title: "Cloud & DevOps",
+      title: "Web Data",
+      skills: [
+        { name: "Reverse-engineering site APIs" },
+        { name: "httpx, BeautifulSoup" },
+        { name: "Playwright" },
+        { name: "Proxies, rate limits, retries" },
+      ]
+    },
+    {
+      title: "Cloud and DevOps",
       skills: [
         { name: "AWS", icon: <FaAws className="text-orange-500" /> },
         { name: "GCP", icon: <SiGooglecloud className="text-blue-500" /> },
         { name: "Docker", icon: <SiDocker className="text-blue-400" /> },
         { name: "Linux", icon: <SiLinux /> },
-        { name: "Git/GitHub", icon: <SiGithub /> },
-      ]
-    },
-    {
-      title: "Databases",
-      skills: [
-        { name: "MySQL", icon: <SiMysql /> },
-        { name: "NoSQL", icon: <SiMongodb className="text-green-500" /> },
-        { name: "Redis", icon: <SiRedis className="text-red-500" /> },
+        { name: "NGINX", icon: <SiNginx className="text-green-600" /> },
+        { name: "GitLab administration", icon: <SiGitlab className="text-orange-600" /> },
       ]
     }
   ];
@@ -55,9 +50,9 @@ const Skills = () => {
     <section id="skills" className="section bg-bg-surface/50">
       <div className="container">
         <div className="flex flex-col items-center mb-16 px-4">
-          <h2 className="section-title mb-4">The <span className="gradient-text">Technological Foundation</span></h2>
+          <h2 className="section-title mb-4">What I <span className="gradient-text">Work With</span></h2>
           <p className="text-text-muted text-center max-w-xl">
-            A specialized toolkit for building pragmatic, high-performance backend systems that address real-world constraints.
+            The tools I have used in real projects, at TCS and for freelance clients.
           </p>
         </div>
         

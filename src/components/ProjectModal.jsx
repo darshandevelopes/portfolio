@@ -81,7 +81,7 @@ const ProjectModal = ({ project, onClose }) => {
             <div className="md:col-span-2 space-y-12">
               <section>
                 <h3 className="mb-6 text-xs font-black uppercase tracking-[0.3em] text-text-muted opacity-50">
-                  The Mission
+                  The Project
                 </h3>
                 <p className="text-xl leading-relaxed text-text-primary font-medium tracking-tight">
                   {project.fullDesc}
@@ -98,6 +98,13 @@ const ProjectModal = ({ project, onClose }) => {
                   <p className="text-sm leading-relaxed text-text-muted">{project.solution}</p>
                 </section>
               </div>
+
+              {project.lesson && (
+                <section className="card bg-white/[0.02] border-white/5 p-6">
+                  <h3 className="mb-4 text-[10px] font-black uppercase tracking-widest text-text-muted">What I'd Do Differently</h3>
+                  <p className="text-sm leading-relaxed text-text-muted">{project.lesson}</p>
+                </section>
+              )}
             </div>
 
             <div className="space-y-12">
@@ -119,24 +126,30 @@ const ProjectModal = ({ project, onClose }) => {
                 </div>
               </section>
 
-              <div className="flex flex-col gap-4 pt-10">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary w-full py-4 text-xs tracking-widest uppercase font-black"
-                >
-                  <FiGithub className="text-xl" aria-hidden /> <span>View Codebase</span>
-                </a>
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline w-full py-4 text-xs tracking-widest uppercase font-black"
-                >
-                  <HiOutlineExternalLink className="text-xl" aria-hidden /> <span>See Live Demo</span>
-                </a>
-              </div>
+              {(project.github || project.live) && (
+                <div className="flex flex-col gap-4 pt-10">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary w-full py-4 text-xs tracking-widest uppercase font-black"
+                    >
+                      <FiGithub className="text-xl" aria-hidden /> <span>View Code</span>
+                    </a>
+                  )}
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline w-full py-4 text-xs tracking-widest uppercase font-black"
+                    >
+                      <HiOutlineExternalLink className="text-xl" aria-hidden /> <span>See Live Demo</span>
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>

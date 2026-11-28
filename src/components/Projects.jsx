@@ -32,7 +32,7 @@ const Projects = () => {
       
       <div className="container">
         <h2 className="section-title mb-16 px-4">
-          Handcrafted <span className="gradient-text">Experiences</span>
+          Selected <span className="gradient-text">Work</span>
         </h2>
 
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
@@ -57,8 +57,8 @@ const Projects = () => {
                   {project.metric}
                 </div>
                 <div className="flex gap-4 text-text-muted transition-transform group-hover:scale-110">
-                  <FiGithub className="pointer-events-none hover:text-accent" aria-hidden />
-                  <HiOutlineExternalLink className="pointer-events-none hover:text-accent" aria-hidden />
+                  {project.github && <FiGithub className="pointer-events-none hover:text-accent" aria-hidden />}
+                  {project.live && <HiOutlineExternalLink className="pointer-events-none hover:text-accent" aria-hidden />}
                 </div>
               </div>
 
@@ -86,7 +86,7 @@ const Projects = () => {
               </div>
 
               <div className="mt-8 pt-6 border-t border-border/50 flex items-center justify-between text-accent font-bold text-xs uppercase tracking-widest opacity-0 transform translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-                <span>View Case Study</span>
+                <span>Read the Story</span>
                 <HiOutlineExternalLink className="text-lg" aria-hidden />
               </div>
             </div>

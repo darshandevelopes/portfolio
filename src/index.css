@@ -253,9 +253,16 @@
     }
   }
 
+  /* Reduced motion (e.g. Windows "Animation effects" off): fade in place instead of dropping */
+  @keyframes blockFade {
+    from {
+      opacity: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-block {
-      animation: none;
+      animation: blockFade 0.5s ease both;
     }
   }
 }

@@ -12,7 +12,7 @@ const Footer = () => {
             <span className="text-xs font-mono font-medium uppercase tracking-wider text-text-primary">Darshan Rahate</span>
           </div>
           <p className="text-[10px] uppercase tracking-widest text-text-muted font-bold">
-            © {new Date().getFullYear()} • Built with Precision and Passion
+            © {new Date().getFullYear()}
           </p>
         </div>
       </div>

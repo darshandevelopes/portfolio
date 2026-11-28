@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { HiDownload, HiArrowNarrowRight } from 'react-icons/hi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { Link } from 'react-scroll';
@@ -12,23 +12,35 @@ const BLOCKS = [
 const Hero = () => {
   const gridRef = useRef(null);
   const baselineRef = useRef(null);
+  // Grid and blocks stay hidden until the web font is in and the grid is aligned, so nothing jumps after load.
+  const [ready, setReady] = useState(false);
 
-  // Shift the grid so one horizontal line sits on the "Backend Systems" baseline.
-  useLayoutEffect(() => {
-    const align = () => {
-      // the empty inline-block's bottom edge is the text baseline
-      const y = baselineRef.current.getBoundingClientRect().bottom - gridRef.current.getBoundingClientRect().top;
-      gridRef.current.style.backgroundPosition = `center ${y}px`;
-      gridRef.current.parentElement.style.setProperty('--ground', `${y}px`);
-    };
+  useEffect(() => {
     const section = gridRef.current.parentElement;
-    align();
-    document.fonts?.ready.then(align);
-    // re-align once the heading's slide-in transform finishes
-    section.addEventListener('animationend', align);
+    const align = () => {
+      // Layout offsets ignore the heading's slide-in transform, so this is right on the first try.
+      let y = 0;
+      for (let el = baselineRef.current; el && el !== section; el = el.offsetParent) y += el.offsetTop;
+      gridRef.current.style.backgroundPosition = `center ${y}px`;
+      section.style.setProperty('--ground', `${y}px`);
+    };
+    let done = false;
+    const reveal = () => {
+      if (done) return;
+      done = true;
+      align();
+      setReady(true);
+    };
+    // Inter loads asynchronously; wait for it, with a fallback so a slow font never hides the grid for long.
+    const fontIn = () => document.fonts?.check('500 72px Inter');
+    if (!document.fonts || fontIn()) reveal();
+    const onFonts = () => (fontIn() ? reveal() : align());
+    document.fonts?.addEventListener('loadingdone', onFonts);
+    const fallback = setTimeout(reveal, 1500);
     window.addEventListener('resize', align);
     return () => {
-      section.removeEventListener('animationend', align);
+      clearTimeout(fallback);
+      document.fonts?.removeEventListener('loadingdone', onFonts);
       window.removeEventListener('resize', align);
     };
   }, []);
@@ -41,7 +53,7 @@ const Hero = () => {
       {/* Langfuse-style grid, faded out toward the edges */}
       <div
         ref={gridRef}
-        className="absolute inset-0 pointer-events-none -z-10"
+        className={`absolute inset-0 pointer-events-none -z-10 transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
         style={{
           backgroundImage:
             'linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)',
@@ -54,7 +66,7 @@ const Hero = () => {
 
       {/* Building blocks resting on the baseline line; too crowded next to the heading below lg */}
       <div className="hidden lg:block absolute inset-0 pointer-events-none -z-10" aria-hidden>
-        {BLOCKS.map(([col, row, kind], i) => (
+        {ready && BLOCKS.map(([col, row, kind], i) => (
           <div
             key={i}
             className={`hero-block hero-block-${kind}`}
@@ -69,18 +81,18 @@ const Hero = () => {
 
       <div className="container flex flex-col items-center text-center">
         <div className="inline-block px-3 py-1 mb-6 rounded-md bg-bg-card border border-border">
-          <span className="font-mono text-xs uppercase tracking-wider text-text-muted">Software Engineer • Backend Specialist</span>
+          <span className="font-mono text-xs uppercase tracking-wider text-text-muted">AI Engineer • Python</span>
         </div>
 
         <h1 className="text-5xl md:text-7xl font-medium mb-8 leading-[1.05] tracking-[-0.035em] slide-in">
-          Building Better <br />
-          <span className="gradient-text">Backend Systems</span>
+          From Messy Data <br />
+          <span className="gradient-text">to Working AI</span>
           <span ref={baselineRef} className="inline-block w-0 h-0" aria-hidden />
         </h1>
 
         <p className="text-lg md:text-xl text-text-muted mb-12 max-w-2xl leading-relaxed slide-in" style={{ animationDelay: '0.1s' }}>
-          I'm a Software Engineer at TCS specializing in building scalable APIs, 
-          robust cloud services, and intelligent automation that solve real-world engineering challenges.
+          I'm on an AI engineering team at TCS, building LLM applications with Python on Azure, AWS and GCP.
+          Before that, six years of freelance web scraping and automation for clients in 21 countries.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-6 mb-20 slide-in" style={{ animationDelay: '0.2s' }}>

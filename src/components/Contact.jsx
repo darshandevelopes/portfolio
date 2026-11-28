@@ -31,8 +31,8 @@ const Contact = () => {
         <div className="flex flex-col items-center text-center">
           <h2 className="section-title mb-8">Let's <span className="gradient-text">Connect</span></h2>
           <p className="mb-16 text-lg text-text-muted max-w-xl leading-relaxed">
-            I'm always open to discussing new projects, backend architecture, 
-            or interesting opportunities in the automation space.
+            Open to AI engineer roles. Happy to talk about LLM applications, data extraction
+            or anything you're building.
           </p>
           
           <a 
