@@ -70,7 +70,7 @@ const Skills = () => {
                 {cat.skills.map((skill) => (
                   <div key={skill.name} className="flex items-center gap-4 group">
                     <div className="text-xl text-text-muted transition-colors group-hover:text-accent">
-                      {skill.icon || <div className="w-5 h-5 rounded-full border border-accent/30" />}
+                      {skill.icon || <div className="w-5 h-5 flex items-center justify-center"><div className="w-1.5 h-1.5 rounded-full bg-current" /></div>}
                     </div>
                     <span className="text-sm font-semibold tracking-tight text-text-primary group-hover:text-accent transition-colors">
                       {skill.name}

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { HiDownload, HiArrowNarrowRight } from 'react-icons/hi';
+import { HiDownload, HiArrowNarrowRight, HiX } from 'react-icons/hi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { Link } from 'react-scroll';
 import photo from '../assets/darshan.webp';
@@ -90,19 +90,18 @@ const Hero = () => {
         aria-label="Photo of Darshan Rahate"
       >
         <form method="dialog">
-          <button className="block rounded-lg cursor-pointer" aria-label="Close photo">
+          <button className="relative block rounded-lg cursor-pointer" aria-label="Close photo">
+            <span className="absolute top-2 right-2 p-1.5 rounded-full bg-black/60 text-white" aria-hidden><HiX size={20} /></span>
             <img src={fullPhoto} alt="Darshan Rahate" width="900" height="1200" loading="lazy" className="w-auto h-auto max-w-[90vw] max-h-[85vh] rounded-lg" />
           </button>
         </form>
       </dialog>
 
       <div className="container flex flex-col items-center text-center">
-        <div className="inline-flex items-center gap-3 pl-1.5 pr-4 py-1.5 mb-6 rounded-full frosted">
-          <button type="button" onClick={() => photoRef.current.showModal()} className="rounded-full cursor-pointer" aria-label="Enlarge photo">
-            <img src={photo} alt="Darshan Rahate" width="40" height="40" className="w-10 h-10 rounded-full object-cover" />
-          </button>
+        <button type="button" onClick={() => photoRef.current.showModal()} className="inline-flex items-center gap-3 pl-1.5 pr-4 py-1.5 mb-6 rounded-full frosted cursor-pointer" aria-label="Hi, I'm Darshan. Enlarge photo">
+          <img src={photo} alt="" width="40" height="40" className="w-10 h-10 rounded-full object-cover" />
           <span className="text-sm text-text-primary font-medium">Hi, I'm Darshan</span>
-        </div>
+        </button>
 
         <h1 className="text-[length:min(9.5vw,3rem)] md:text-7xl font-medium mb-8 leading-[1.05] tracking-[-0.035em] slide-in">
           From Messy Data <br />
